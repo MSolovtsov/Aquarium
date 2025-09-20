@@ -44,11 +44,11 @@ class Fish:
             return self.fish['left']
 
     # Сеттеры
-    def setOrientation(self, isRight:bool): # задает ориентацию
+    def setIsRight(self, isRight:bool): # задает ориентацию
         self.isRight = isRight
 
     # Геттеры
-    def getOrientation(self): # дает понимание ориентации
+    def getIsRight(self): # дает понимание ориентации
         return self.isRight
 
     def getFishLen(self): # дает длину рыбы

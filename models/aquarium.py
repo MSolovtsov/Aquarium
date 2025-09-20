@@ -22,8 +22,10 @@ class Aquarium:
                         print(' ', end=' ')
                     case -1:
                         print('#', end=' ')
-                    case _:
+                    case 1:
                         print(self.aquarium[i][j], end=' ')
+                    case _:
+                        print('?', end=' ')
             print()
 
     # Приватные методы класса
@@ -40,9 +42,25 @@ class Aquarium:
         num_of_fish = int(numbers[0])
         for i in range(num_of_fish):
             self.fish.append(Fish())
-            while True:
-                fish_height = random.randrange(1, self.height)  # от 1 до hight-1
-                fish_width = random.randrange(1, self.width)
-                if self.aquarium[fish_height][fish_width] == 0:
-                    self.aquarium[fish_height][fish_width] = 1
-                    break
+            self.__fish_generate(self.fish[len(self.fish)-1])
+
+
+    def __fish_generate(self, fish: Fish):
+        while True:
+            fish_height = random.randrange(3, self.height)  # от 2 до hight-1
+            fish_width = random.randrange(1, self.width)
+            if self.__fish_space(fish, fish_height, fish_width):
+                self.aquarium[fish_height][fish_width] = 1
+                break
+
+
+    def __fish_space(self, fish: Fish, height: int, width: int):
+        if fish.getIsRight():
+            for i in range(fish.getFishLen()):
+                if self.aquarium[height][width-i] != 0:
+                    return False
+        else:
+            for i in range(fish.getFishLen()):
+                if self.aquarium[height][width+i] != 0:
+                    return False
+        return True
