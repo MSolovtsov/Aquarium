@@ -30,22 +30,21 @@ class Fish:
         random.shuffle(numbers)  # перетасовывает их случайным образом
         idx = int(numbers[0])
 
-        self.isRight = False
+        self.isRight = random.choice([True, False])
         self.fish = {
             'right' : rightFish[idx],
             'left' : leftFish[idx]
         }
+        self.line = 0
 
     # Публичные методы класса
-    def printFish(self): # возврвщвет строку отображения рыбы
-        if self.isRight:
-            return self.fish['right']
-        else:
-            return self.fish['left']
-
     # Сеттеры
     def setIsRight(self, isRight:bool): # задает ориентацию
         self.isRight = isRight
+
+    def setFishLine(self, line):
+        self.line = line
+
 
     # Геттеры
     def getIsRight(self): # дает понимание ориентации
@@ -53,3 +52,12 @@ class Fish:
 
     def getFishLen(self): # дает длину рыбы
         return len(self.fish['right'])
+
+    def getFishLine(self):
+        return self.line
+
+    def get_fish_view_right(self): # возврвщвет строку отображения рыбы справа
+            return self.fish['right']
+
+    def get_fish_view_left(self):  # возврвщвет строку отображения рыбы слева
+            return self.fish['left']
