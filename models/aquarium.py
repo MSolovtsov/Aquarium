@@ -10,24 +10,25 @@ class Aquarium:
         self.__generate_aquarium()
 
         # Заселяем рыб
-        self.fish = []
+        self.fishMap = {} #dict[int, Fish]
         self.__fish_settlement()
 
     # Публичные методы класса
     def printAquarium(self): # отображаем аквариум
         for i in range(self.height):
-            position = 0
-            for j in range(self.width):
-                if self.aquarium[i][j] == 1:
-                    position = j
-                    break
-
+            position = self.__find_horizontal_position(i)
             if position != 0:
                 self.__fill_fish_line(i, position)
             else:
                 self.__fill_empty_line(i, 0, self.width)
 
             print()
+
+    # def animation(self):
+    #     for i in self.fishMap.keys():
+    #         if self.fishMap[i].getIsRight():
+    #
+
 
     # Приватные методы класса
     def __generate_aquarium(self): # заполняем границу аквариума
@@ -44,18 +45,18 @@ class Aquarium:
         random.shuffle(numbers)  # перетасовывает их случайным образом
         num_of_fish = int(numbers[0])
         for i in range(num_of_fish):
-            self.fish.append(Fish())
-            self.__fish_generate(self.fish[len(self.fish)-1])
+            fish = Fish()
+            self.__fish_generate(fish)
 
 
     def __fish_generate(self, fish: Fish): # ставим рыбу на конкретное место
         while True:
             fish_height = random.randrange(3, self.height)  # от 3 до hight-1
-            fish_width = random.randrange(0, self.width)
+            fish_width = random.randrange(0, self.width - 2)
             if (self.__fish_space(fish, fish_height, fish_width) and
                     self.__fish_line(fish_height)):
                 self.aquarium[fish_height][fish_width] += 1
-                fish.setFishLine(fish_height)
+                self.fishMap.update({fish_height: fish})
                 break
 
 
@@ -78,12 +79,12 @@ class Aquarium:
                 return False
         return True
 
-
-    def __get_fish_type(self, line):
-        for i in range(len(self.fish)):
-            if self.fish[i].getFishLine() == line:
-                return self.fish[i]
-
+    def __find_horizontal_position(self, line: int):
+        for j in range(self.width):
+            if self.aquarium[line][j] == 1:
+                position = j
+                return position
+        return 0
 
     def __fill_empty_line(self, line: int, start_position: int, end_positon: int): # заполняет линию без рыб
         for i in range(start_position, end_positon):
@@ -102,23 +103,21 @@ class Aquarium:
 
 
     def __fill_fish_line(self, line: int, head_positon: int): # запоняет линию с рыбой (узнает какая рыба)
-        num = 0
-        for i in range(len(self.fish)):
-            if self.fish[i].getFishLine() == line:
-                num = i
-                break
 
-        if self.fish[num].getIsRight():
-            tail_position = head_positon - len(self.fish[num].get_fish_view_right()) + 1
+        line_int = int(line)
+        fish = self.fishMap[line_int]
+
+        if fish.getIsRight():
+            tail_position = head_positon - len(fish.get_fish_view_right()) + 1
             self.__fill_empty_line(line, 0, tail_position)
-            for i in range(len(self.fish[num].get_fish_view_right())):
-                print(self.fish[num].get_fish_view_right()[i], end='')
+            for i in range(len(fish.get_fish_view_right())):
+                print(fish.get_fish_view_right()[i], end='')
             self.__fill_empty_line(line, head_positon + 1, self.width)
 
         else:
             self.__fill_empty_line(line, 0, head_positon)
-            fish_length= len(self.fish[num].get_fish_view_left())
+            fish_length= len(fish.get_fish_view_left())
             for i in range(fish_length):
-                print(self.fish[num].get_fish_view_left()[i], end='')
+                print(fish.get_fish_view_left()[i], end='')
             self.__fill_empty_line(line, head_positon + fish_length, self.width)
 
