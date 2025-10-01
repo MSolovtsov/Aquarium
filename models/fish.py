@@ -1,6 +1,7 @@
 import random
 
 class Fish:
+
     def __init__(self):
         rightFish = [
             '><>',
@@ -20,7 +21,7 @@ class Fish:
             '<((<',
             '*||<',
             '*((<',
-            r'<\\<',
+            r'<\\{',
             '<==-<',
             '<(((><',
             '<[[[>{',
