@@ -42,8 +42,11 @@ class Fish:
     def setIsRight(self, isRight:bool): # задает ориентацию
         self.isRight = isRight
 
-    def setFishLine(self, line):
-        self.line = line
+    def changeRotation(self):
+        if self.isRight == True:
+            self.isRight = False
+        else:
+            self.isRight = True
 
 
     # Геттеры
@@ -52,9 +55,6 @@ class Fish:
 
     def getFishLen(self): # дает длину рыбы
         return len(self.fish['right'])
-
-    def getFishLine(self):
-        return self.line
 
     def get_fish_view_right(self): # возврвщвет строку отображения рыбы справа
             return self.fish['right']

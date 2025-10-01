@@ -1,3 +1,5 @@
+import os
+import platform
 import random
 from .fish import  Fish
 
@@ -24,11 +26,23 @@ class Aquarium:
 
             print()
 
-    # def animation(self):
-    #     for i in self.fishMap.keys():
-    #         if self.fishMap[i].getIsRight():
-    #
+    def animation(self):
+        for i in self.fishMap.keys():
+            fish = self.fishMap[i]
+            point = self.__find_horizontal_position(i)
 
+            if not self.__fish_space(fish, i, point):
+                self.fishMap[i].changeRotation()
+
+            self.aquarium[i][point] = 0
+            if fish.getIsRight():
+                self.aquarium[i][point + 1] = 1
+            else:
+                self.aquarium[i][point - 1] = 1
+
+    def clear_console(self):
+        command = 'cls' if platform.system().lower() == 'windows' else 'clear'
+        os.system(command)
 
     # Приватные методы класса
     def __generate_aquarium(self): # заполняем границу аквариума
@@ -51,8 +65,8 @@ class Aquarium:
 
     def __fish_generate(self, fish: Fish): # ставим рыбу на конкретное место
         while True:
-            fish_height = random.randrange(3, self.height)  # от 3 до hight-1
-            fish_width = random.randrange(0, self.width - 2)
+            fish_height = random.randrange(3, self.height - 3)  # от 3 до hight-3
+            fish_width = random.randrange(0, self.width)
             if (self.__fish_space(fish, fish_height, fish_width) and
                     self.__fish_line(fish_height)):
                 self.aquarium[fish_height][fish_width] += 1
@@ -62,13 +76,8 @@ class Aquarium:
 
     def __fish_space(self, fish: Fish, height: int, width: int):
         # есть ли пространство отрисовать рыбу
-        if fish.getIsRight():
-            for i in range(fish.getFishLen()):
-                if self.aquarium[height][width-i] == -1:
-                    return False
-        else:
-            for i in range(fish.getFishLen()):
-                if self.aquarium[height][width+i] == -1:
+        for i in range(fish.getFishLen()):
+            if self.aquarium[height][width-i] != 0 or self.aquarium[height][width+i] != 0:
                     return False
         return True
 
@@ -79,12 +88,14 @@ class Aquarium:
                 return False
         return True
 
+
     def __find_horizontal_position(self, line: int):
         for j in range(self.width):
             if self.aquarium[line][j] == 1:
                 position = j
                 return position
         return 0
+
 
     def __fill_empty_line(self, line: int, start_position: int, end_positon: int): # заполняет линию без рыб
         for i in range(start_position, end_positon):
