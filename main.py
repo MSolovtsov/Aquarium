@@ -10,6 +10,5 @@ def main():
         if input('\n\n Press Enter for movement...'): ### пока костыль
             break
 
-
 if __name__ == '__main__':
     main()

@@ -37,24 +37,27 @@ class Fish:
             'left' : leftFish[idx]
         }
         self.line = 0
+        self.bufCell = 0
 
-    # Публичные методы класса
-    # Сеттеры
-    def setIsRight(self, isRight:bool): # задает ориентацию
-        self.isRight = isRight
-
+    '''Публичные методы класса'''
     def changeRotation(self):
         if self.isRight == True:
             self.isRight = False
         else:
             self.isRight = True
 
+    # Сеттеры
+    def setIsRight(self, isRight:bool): # задает ориентацию
+        self.isRight = isRight
+
+    def set_buffer_cell(self, cell: int): # задает буферное значение клетки положения головы в аквариуме
+        self.bufCell = cell
 
     # Геттеры
     def getIsRight(self): # дает понимание ориентации
         return self.isRight
 
-    def getFishLen(self): # дает длину рыбы
+    def get_fish_len(self): # дает длину рыбы
         return len(self.fish['right'])
 
     def get_fish_view_right(self): # возврвщвет строку отображения рыбы справа
@@ -62,3 +65,6 @@ class Fish:
 
     def get_fish_view_left(self):  # возврвщвет строку отображения рыбы слева
             return self.fish['left']
+
+    def get_buffer_cell(self): # возвращает буыерное значение клетки положения головы в аквариуме
+        return self.bufCell
